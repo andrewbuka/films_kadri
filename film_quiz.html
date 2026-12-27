@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Угадай фильм — киноконкурс Института микробиологии</title>
+<style>
+:root{--gold:#e4c482;--warm:#f8eaca;--deep:#04251f;--cream:#f3e5cb;--teal:#0c4d41}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#010e0c;color:var(--cream)}
+body{font-family:Georgia,"Times New Roman",serif}
+button{font-family:inherit}
+#stage{position:fixed;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;transform-origin:center center;background:radial-gradient(ellipse at 50% 37%,#145b4c 0%,#07372e 36%,#052720 70%,#011914 100%);box-shadow:0 12px 90px #000b}
+#stage:before{content:"";position:absolute;inset:-240px;pointer-events:none;background:radial-gradient(ellipse 500px 620px at 23% 5%,rgba(228,196,130,.08),transparent 90%),radial-gradient(ellipse 500px 620px at 79% 4%,rgba(228,196,130,.07),transparent 90%),radial-gradient(ellipse 530px 550px at 50% 103%,rgba(100,164,132,.13),transparent 90%);z-index:0}
+#stage:after{content:"";position:absolute;inset:23px;border:1px solid rgba(220,178,99,.58);pointer-events:none;z-index:6}
+.frame-inner{position:absolute;inset:37px;border:1px solid rgba(220,178,99,.20);pointer-events:none;z-index:6}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.14;z-index:2;background-image:radial-gradient(circle at 30% 20%,rgba(255,255,255,.55) 0 1px,transparent 1.8px);background-size:27px 31px}
+.corner{position:absolute;width:135px;height:135px;border-color:rgba(228,196,130,.7);border-style:solid;z-index:7;pointer-events:none}
+.corner.tl{left:23px;top:23px;border-width:2px 0 0 2px}.corner.tr{right:23px;top:23px;border-width:2px 2px 0 0}.corner.bl{left:23px;bottom:23px;border-width:0 0 2px 2px}.corner.br{right:23px;bottom:23px;border-width:0 2px 2px 0}
+.corner:after{content:"";position:absolute;width:10px;height:10px;transform:rotate(45deg);background:var(--gold);box-shadow:0 0 17px #e4c48288}
+.tl:after{left:22px;top:22px}.tr:after{right:22px;top:22px}.bl:after{left:22px;bottom:22px}.br:after{right:22px;bottom:22px}
+.topline{position:absolute;top:37px;left:270px;right:270px;text-align:center;z-index:8;font:17px/1.3 Georgia,serif;letter-spacing:5px;color:rgba(248,234,202,.72)}
+.topline:before,.topline:after{content:"";display:inline-block;width:80px;vertical-align:middle;border-top:1px solid rgba(228,196,130,.6);margin:0 20px 5px}
+.foot{position:absolute;bottom:32px;left:73px;right:73px;display:flex;align-items:center;justify-content:space-between;color:rgba(240,219,168,.62);font:16px/1.2 Arial,sans-serif;letter-spacing:2px;z-index:8}
+.progress-track{height:2px;width:210px;background:rgba(232,196,130,.28);display:inline-block;vertical-align:middle;margin-left:20px}
+.progress-fill{display:block;height:100%;background:var(--gold);transition:width .5s ease}
+.ornament{display:flex;align-items:center;justify-content:center;gap:17px}
+.ornament i{height:1px;background:linear-gradient(90deg,transparent,var(--gold));width:120px;display:block}
+.ornament i:last-child{transform:rotate(180deg)}.ornament b{font-style:normal;font-weight:400;color:var(--gold);font-size:30px}
+#scene{position:absolute;inset:65px 72px 64px;z-index:4}
+#scene.exit{animation:sceneOut .28s ease both}
+#scene.enter{animation:sceneIn .7s cubic-bezier(.16,.76,.25,1) both}
+@keyframes sceneOut{to{opacity:0;transform:translateY(-13px) scale(.99);filter:blur(4px)}}
+@keyframes sceneIn{from{opacity:0;transform:translateY(25px) scale(.985);filter:blur(7px)}to{opacity:1;transform:none;filter:none}}
+.eyebrow{font:21px/1.2 Arial,Helvetica,sans-serif;letter-spacing:6px;color:var(--gold);text-align:center;text-transform:uppercase}
+.title-scene{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding-bottom:15px}
+.title-scene .eyebrow{margin-bottom:26px}
+.big-title{font-size:155px;letter-spacing:8px;font-weight:400;line-height:1.04;color:#f6e5bb;text-align:center;text-shadow:0 0 60px rgba(220,174,88,.23)}
+.title-scene .ornament{margin:38px auto 24px}
+.subhead{font-size:40px;line-height:1.25;color:#e5d7b6;text-align:center;letter-spacing:1px}
+.title-scene .seal{width:128px;height:128px;border:2px solid rgba(228,196,130,.8);border-radius:50%;display:grid;place-items:center;margin-bottom:34px;position:relative;box-shadow:0 0 50px #c7a26324,inset 0 0 27px #c7a2631c}
+.title-scene .seal:after{content:"";position:absolute;inset:10px;border:1px solid rgba(228,196,130,.45);border-radius:50%}
+.title-scene .seal span{font-size:52px;color:var(--gold)}
+.film-scene{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.film-scene .eyebrow{margin:6px 0 22px}
+.photo-shell{position:relative;overflow:visible;border:3px solid #dcb875;background:#082a23;box-shadow:0 0 0 9px rgba(229,192,113,.12),0 0 0 11px rgba(229,192,113,.44),0 30px 90px rgba(0,0,0,.40),0 0 42px rgba(222,181,96,.18)}
+.photo-shell:before{content:"";position:absolute;inset:-16px;border:1px solid rgba(244,215,146,.24);pointer-events:none}
+.photo-shell img{width:100%;height:100%;object-fit:contain;display:block;background:radial-gradient(#33534b,#061f19)}
+.full-frame{width:1680px;height:820px;flex-shrink:0}
+.reveal-scene{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:6px}
+.reveal-scene .eyebrow{margin:0 0 8px}
+.movie-title{font-size:84px;line-height:1.07;font-weight:400;letter-spacing:1px;color:#ffebbe;text-align:center;max-width:1750px;min-height:96px;text-shadow:0 0 46px rgba(235,202,125,.36);display:flex;align-items:center;justify-content:center;animation:nameIn .9s .12s both}
+.movie-title.long{font-size:62px}
+@keyframes nameIn{from{opacity:0;transform:translateY(16px);text-shadow:none}to{opacity:1;transform:translateY(0)}}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:38px;width:100%;margin-top:22px}
+.duo article{display:flex;flex-direction:column;align-items:center;text-align:center}
+.tag{font:19px/1.2 Arial,sans-serif;letter-spacing:4px;color:#e4c482;margin-bottom:16px}
+.reveal-frame{width:846px;height:480px}
+.roles{margin:34px auto 0;text-align:center;width:1700px;max-width:100%;animation:nameIn .9s .37s both}
+.roles-label{font:18px/1.2 Arial,sans-serif;color:var(--gold);letter-spacing:5px;margin-bottom:10px}
+.roles-names{font-size:38px;line-height:1.27;color:#f8eaca;letter-spacing:.3px;text-wrap:balance}
+.roles-names.long{font-size:31px}
+.final-scene .big-title{font-size:135px;letter-spacing:5px;text-align:center}
+#hud{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);font:14px/1.3 Arial,sans-serif;letter-spacing:1px;color:#d9ceaeaa;display:flex;gap:16px;align-items:center;z-index:50;transition:opacity .3s}
+#hud button{background:#0d4037;border:1px solid #d9b67788;color:#f5e3b8;padding:9px 16px;border-radius:4px;cursor:pointer;font:16px Arial,sans-serif}
+#hud button:disabled{opacity:.35;cursor:default}
+#hud button:hover:not(:disabled){background:#236e5c}
+#hud .tiny{font-size:12px;opacity:.6}
+#stage .glow-star{position:absolute;width:3px;height:3px;background:#ffe5a0;border-radius:50%;box-shadow:0 0 22px 4px #ffd77b66;z-index:2;animation:twinkle 4s ease-in-out infinite alternate}
+@keyframes twinkle{0%{opacity:.2;transform:scale(.6)}100%{opacity:.8;transform:scale(1.3)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stage" aria-label="Презентация: Угадай фильм">
+ <div class="frame-inner"></div><div class="grain"></div>
+ <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+ <div class="topline">ИНСТИТУТ МИКРОБИОЛОГИИ НАН БЕЛАРУСИ</div>
+ <div id="scene"></div>
+ <div class="foot"><div>КОНКУРС «УГАДАЙ ФИЛЬМ»</div><div id="slidecount"></div></div>
+ <div class="glow-star" style="left:19%;top:22%"></div><div class="glow-star" style="left:85%;top:31%;animation-delay:1.2s"></div><div class="glow-star" style="left:77%;top:78%;animation-delay:2s"></div><div class="glow-star" style="left:17%;top:83%;animation-delay:.7s"></div>
+</div>
+<div id="hud">
+ <button id="prev" title="Стрелка влево">← Назад</button>
+ <span id="position">1 / 26</span>
+ <button id="next" title="Стрелка вправо или пробел">Вперёд →</button>
+ <button id="full" title="Клавиша F">⛶ На весь экран</button>
+ <span class="tiny">← → / ПРОБЕЛ / F</span>
+</div>
+<script>
+"use strict";
+const films=[{"folder":"1___Бриллиантовая рука","title":"Бриллиантовая рука","cast":"Андрей Бука"},{"folder":"2___дальнобойщики","title":"Дальнобойщики","cast":"Александр Шепшелев"},{"folder":"3___бригада","title":"Бригада","cast":"Анастасия Сидоренко, Елена Болотник, Станислав Акулович, Ирина Ровенская"},{"folder":"4___девчата","title":"Девчата","cast":"Анна Дайнеко"},{"folder":"5___Афоня","title":"Афоня","cast":"Леонид Валентович, Татьяна Семашко"},{"folder":"6___Ирония судьбы","title":"Ирония судьбы","cast":"Виталий Щетко"},{"folder":"7___криминальное чтиво","title":"Криминальное чтиво","cast":"Станислав Акулович"},{"folder":"8___Иван Васильевич меняет профессию","title":"Иван Васильевич меняет профессию","cast":"Антонина Морозова"},{"folder":"9___Приключения Шурика","title":"Приключения Шурика","cast":"Алексей Булатовский, Анатолий Зинченко"},{"folder":"10___Основной инститкт","title":"Основной инстинкт","cast":"Любовь Латушкина"},{"folder":"11___Джентельмены удачи","title":"Джентльмены удачи","cast":"Роман Русый, Андрей Бука"},{"folder":"12___служебный роман","title":"Служебный роман","cast":"Анна Барейко, Андрей Тригубович"}];
+const MAX=films.length*2+1;
+let page=0, busy=false;
+const stage=document.getElementById("stage"), scene=document.getElementById("scene");
+const pos=document.getElementById("position"), counter=document.getElementById("slidecount");
+const prev=document.getElementById("prev"), next=document.getElementById("next");
+function fit(){const scale=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform="translate(-50%, -50%) scale("+scale+")"}
+addEventListener("resize",fit);fit();
+function url(path){return path.split("/").map(encodeURIComponent).join("/")}
+function safe(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function ornaments(){return '<div class="ornament"><i></i><b>✧</b><i></i></div>'}
+function photo(path,cls){return '<div class="photo-shell '+cls+'"><img src="'+url(path)+'" draggable="false" alt=""></div>'}
+function content(p){
+ if(p===0)return '<div class="title-scene"><div class="seal"><span>✦</span></div><div class="eyebrow">КИНОКОНКУРС</div><div class="big-title">УГАДАЙ ФИЛЬМ</div>'+ornaments()+'<div class="subhead">В главных ролях — наши коллеги</div></div>';
+ if(p===MAX)return '<div class="title-scene final-scene"><div class="seal"><span>✦</span></div><div class="big-title">СПАСИБО ЗА ИГРУ!</div>'+ornaments()+'</div>';
+ const i=Math.floor((p-1)/2),f=films[i],reveal=(p%2===0),num=String(i+1).padStart(2,"0");
+ if(!reveal)return '<div class="film-scene"><div class="eyebrow">КАДР '+num+' · УГАДАЙ ФИЛЬМ</div>'+photo(f.folder+"/пре.png","full-frame")+'</div>';
+ return '<div class="reveal-scene"><div class="eyebrow">ФИЛЬМ '+num+' · ОТВЕТ</div><div class="movie-title '+(f.title.length>27?"long":"")+'">'+safe(f.title)+'</div><div class="duo"><article><div class="tag">НАШ КАДР</div>'+photo(f.folder+"/пре.png","reveal-frame")+'</article><article><div class="tag">ОРИГИНАЛ</div>'+photo(f.folder+"/реф.webp","reveal-frame")+'</article></div><div class="roles"><div class="roles-label">В РОЛЯХ</div><div class="roles-names '+(f.cast.length>65?"long":"")+'">'+safe(f.cast)+'</div></div></div>';
+}
+function updateLabels(){
+ pos.textContent=(page+1)+" / "+(MAX+1);
+ counter.innerHTML=page===0?"НАЧАЛО":page===MAX?"ФИНАЛ":'<span>'+(Math.floor((page-1)/2)+1)+' / '+films.length+'</span><span class="progress-track"><span class="progress-fill" style="width:'+((Math.floor((page-1)/2)+1)/films.length*100)+'%"></span></span>';
+ prev.disabled=page<=0;next.disabled=page>=MAX;
+}
+function show(index,instant){if(index<0||index>MAX||busy)return;busy=true;
+ const swap=function(){page=index;scene.innerHTML=content(page);scene.className="enter";updateLabels();setTimeout(function(){scene.className="";busy=false},740)};
+ if(instant)swap();else{scene.className="exit";setTimeout(swap,285)}
+}
+function forward(){show(page+1,false)}function backward(){show(page-1,false)}
+prev.onclick=backward;next.onclick=forward;
+document.getElementById("full").onclick=function(){if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(function(){});else document.exitFullscreen()};
+document.addEventListener("keydown",function(e){if(["ArrowRight"," ","PageDown","Enter"].includes(e.key)){e.preventDefault();forward()}else if(["ArrowLeft","PageUp","Backspace"].includes(e.key)){e.preventDefault();backward()}else if(e.key.toLowerCase()==="f"){document.getElementById("full").click()}else if(e.key==="Home"){show(0,false)}else if(e.key==="End"){show(MAX,false)}});
+stage.addEventListener("click",function(e){if(!e.target.closest("button"))forward()});
+films.forEach(function(f){[f.folder+"/пре.png",f.folder+"/реф.webp"].forEach(function(path){const im=new Image();im.src=url(path)})});
+show(0,true);
+</script>
+</body>
+</html>
